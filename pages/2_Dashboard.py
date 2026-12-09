@@ -57,4 +57,8 @@ st.line_chart(df[value].reset_index(drop=True))
 
 
 st.subheader("Highest Average Value for each measure")
-st.dataframe(df.groupby(category)[[v for v in number_columns]].mean().max())
+col1,col2,col3 = st.columns(3)
+averageddf = df.groupby(category)[[v for v in number_columns]].mean().max()
+col1.metric("Population", averageddf["population"])
+col2.metric("Cases", averageddf["cases"])
+col3.metric("Deaths", averageddf["deaths"])
