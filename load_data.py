@@ -13,12 +13,17 @@ from app_model.users import migrate_users_file
 
 DATA_FOLDER = Path(__file__).parent / "DATA"
 
-
+field = "CyberSecurity"
 if __name__ == "__main__":
     conn = connect_database()
     create_user_table(conn)
-
-    csv_file = DATA_FOLDER / "raw.csv"
+    if field == "Data Science and AI":
+        file = "raw.csv"
+    elif field == "IT":
+        file = "IT_raw.csv"
+    else:
+        file = "CyberSecurity.csv"
+    csv_file = DATA_FOLDER / file
     if csv_file.exists():
         load_csv(conn, csv_file)
         print(f"Loaded {count_records(conn)} rows into the records table.")

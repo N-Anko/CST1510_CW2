@@ -17,9 +17,16 @@ conn = connect_database()
 create_user_table(conn)
 
 st.title("CST1510 Data App")
-
+options = ["Data Science and AI","Cybersecurity","IT"]
+if not "saved_field" in st.session_state:
+    st.session_state.saved_field = None
+def save():
+    st.session_state.saved_field = st.session_state.field
 if st.session_state["logged_in"]:
     st.success(f"You are logged in as {st.session_state['username']}.")
+
+    st.selectbox("Pick which field to explore",options, options.index(st.session_state.saved_field) if st.session_state.saved_field else None ,key = "field",on_change=save) # important to note
+    
     st.write("Use the menu on the left: **Data**, **Dashboard** and **Manage**.")
     if st.button("Log out"):
         log_out()

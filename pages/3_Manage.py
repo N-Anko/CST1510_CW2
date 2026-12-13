@@ -11,16 +11,25 @@ from app_model.session import require_login
 
 st.set_page_config(page_title="Manage", layout="wide")
 require_login()
-
+field = st.session_state.get("saved_field")
+if field == "Data Science and AI":
+    TABLE = "records" 
+elif field == "IT":
+    TABLE = "It_table" 
+elif field == "Cybersecurity":
+    TABLE = "Cybersecurity_table"
+else:
+    st.warning("Pick your field first") 
+    st.stop()
 st.title("Manage the data")
 conn = connect_database()
 
-df = get_all_records(conn)
+df = get_all_records(conn,TABLE)
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()
 
-columns = get_columns(conn)
+columns = get_columns(conn,TABLE)
 is_number = {c: pd.api.types.is_numeric_dtype(df[c]) for c in columns}
 
 add_tab, edit_tab, delete_tab = st.tabs(["Add a row", "Edit a value", "Delete a row"])
@@ -34,7 +43,7 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
+            add_record(conn, values,TABLE)
             st.success("Row added.")
 
 with edit_tab:
@@ -45,7 +54,7 @@ with edit_tab:
     else:
         new_value = st.text_input("New value", key="edit_text")
     if st.button("Save change"):
-        if update_record(conn, int(row_id), column, new_value):
+        if update_record(conn, int(row_id), column, new_value,TABLE):
             st.success("Updated.")
         else:
             st.error("No row has that id.")

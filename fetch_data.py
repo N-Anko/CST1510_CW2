@@ -8,18 +8,23 @@ from pathlib import Path
 
 import pandas as pd
 import requests
-
+field = "Cybersecurity"
 # ---- Settings: the only part you change for your own data ----------------
 
-URL = "https://disease.sh/v3/covid-19/countries" 
-PARAMS = {}
-RECORDS_KEY = None                # the key that holds the list of records (None if the reply is already a list)
+URL = "https://disease.sh/v3/covid-19/countries" if field == "Data science and AI" else "https://api.github.com/orgs/python/repos" if field == "IT" else ""
+PARAMS = {} if field == "Data science and AI" else {"per_page": 100} if field == "IT" else {} # parameters for the API request (if any)
+RECORDS_KEY = None if (field == "Data science and AI") or (field == "IT") else "data" # the key that holds the list of records (None if the reply is already a list)
 
 RENAME = {}                       # ugly column name -> short column name
-KEEP = ["country", "continent", "cases", "deaths", "population"]                         # the columns you want, e.g. ["country", "continent", "cases"]
-MUST_HAVE = ["cases", "continent"]                    # drop any row that is empty in these columns
+KEEP = ["country", "continent", "cases", "deaths", "population"] if field == "Data science and AI" else ["name", "description", "language","stargazers_count","watchers_count"] if field == "IT" else ["name", "description", "category"]
+MUST_HAVE = ["cases", "continent"] if field == "Data science and AI" else ["name", "description"] if field == "IT" else ["name", "description"] # drop any row that is empty in these columns
 
-RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
+if field == "Data science and AI":
+    RAW_FILE = Path(__file__).parent / "DATA" / "raw.csv"
+elif field == "IT":
+    RAW_FILE = Path(__file__).parent / "DATA" / "IT_raw.csv"
+else:
+    RAW_FILE = Path(__file__).parent / "DATA" / "CyberSecurity.csv"
 
 # ---- The functions ----------------------------------------------------------
 
