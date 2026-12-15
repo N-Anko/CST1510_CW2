@@ -6,7 +6,7 @@ Each row can be found by its row_id (SQLite's built-in rowid).
 """
 
 import pandas as pd
-import streamlit as st
+
 
 
 
@@ -51,7 +51,7 @@ def search_records(conn, column, text,TABLE):
 def add_record(conn, values,TABLE):
     """INSERT one row. 'values' is a dictionary {column: value}."""
     for column in values:
-        _check_column(conn, column)
+        _check_column(conn, column,TABLE)
     names = ", ".join(values)
     marks = ", ".join("?" for _ in values)
     cur = conn.cursor()
@@ -61,7 +61,7 @@ def add_record(conn, values,TABLE):
 
 def update_record(conn, row_id, column, value,TABLE):
     """UPDATE one value in one row. Returns how many rows changed (0 if the row_id does not exist)."""
-    _check_column(conn, column)
+    _check_column(conn, column,TABLE)
     cur = conn.cursor()
     cur.execute(f"UPDATE {TABLE} SET {column} = ? WHERE rowid = ?", (value, row_id))
     conn.commit()

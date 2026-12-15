@@ -23,6 +23,7 @@ elif field == "Cybersecurity":
 else:
     st.warning("Pick your field first") 
     st.stop()
+
 st.title("Dashboard")
 conn = connect_database()
 df = get_all_records(conn,TABLE)

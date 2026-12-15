@@ -11,6 +11,7 @@ from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
+
 init_session()
 
 conn = connect_database()
